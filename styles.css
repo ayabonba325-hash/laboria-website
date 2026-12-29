@@ -65,3 +65,66 @@ h1 em,h2 em,.location-copy h2 em{color:#d6b08d}
  .collage-section.is-colliding .collage-four{transform:translate(-9px,-12px) rotate(3deg) scale(1.045)}
 }
 @media(prefers-reduced-motion:reduce){.collage-card{opacity:1;transform:none!important;transition:none!important}.collage-section.is-colliding .collage-card{transform:none!important}}
+
+
+/* FIX: clean, equal 2x2 square photo grid */
+.collage-grid{
+  width:100%;
+  max-width:640px;
+  height:auto !important;
+  aspect-ratio:1 / 1;
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  grid-template-rows:repeat(2,minmax(0,1fr)) !important;
+  gap:10px !important;
+  padding:0 !important;
+  transform:none !important;
+  overflow:visible;
+}
+.collage-card{
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  aspect-ratio:1 / 1;
+  margin:0 !important;
+  opacity:0;
+  animation:none !important;
+  transform:scale(.985) !important;
+  transition:opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1) !important;
+}
+.collage-section.is-colliding .collage-card{
+  opacity:1;
+  transform:scale(1) !important;
+}
+.collage-one{transition-delay:0s !important}
+.collage-two{transition-delay:.08s !important}
+.collage-three{transition-delay:.16s !important}
+.collage-four{transition-delay:.24s !important}
+.collage-card img{
+  width:100%;
+  height:100%;
+  min-height:0;
+  display:block;
+  object-fit:cover;
+}
+.collage-one,.collage-two,.collage-three,.collage-four{
+  border-radius:8px !important;
+}
+@media(max-width:760px){
+  .collage-section{grid-template-columns:1fr;gap:28px}
+  .collage-grid{
+    width:100%;
+    max-width:none;
+    height:auto !important;
+    aspect-ratio:1 / 1;
+    gap:7px !important;
+    padding:0 !important;
+    transform:none !important;
+  }
+  .collage-card{aspect-ratio:1 / 1}
+  .collage-card figcaption{padding:10px 9px;font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .collage-card{opacity:1 !important;transform:none !important;transition:none !important}
+}
