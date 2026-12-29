@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+  <div class="intro-loader" aria-hidden="true"><img src="./resources/laboria-logo.jpg" alt=""><span class="loader-line"></span><small>WELCOME TO LABORIA</small></div>
   <div class="concept-ribbon">WEBSITE PROPOSAL · LABORIA STUDENT ACCOMMODATION</div>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Laboria Residence home"><img class="brand-logo" src="./resources/laboria-logo.jpg" alt="Laboria Residence official logo"></a>
@@ -22,7 +23,9 @@
   </header>
   <main>
     <section class="hero" id="home">
-      <div class="hero-image"></div><div class="hero-shade"></div>
+      <div class="hero-image"></div>
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="./resources/laboria-residence-walkway.jpg" aria-hidden="true"><source src="./resources/laboria-hero-slideshow.mp4" type="video/mp4"></video>
+      <div class="hero-shade"></div>
       <div class="hero-content">
         <p class="eyebrow"><span></span> STUDENT LIVING IN GQEBERHA</p>
         <h1>Your next chapter.<br><em>Starts at Laboria.</em></h1>
@@ -30,6 +33,16 @@
         <div class="hero-actions"><a class="button button-light" href="#living">Discover Laboria <span>↓</span></a><a class="text-link" href="https://wa.me/27663572596" target="_blank" rel="noopener">Enquire on WhatsApp <span>↗</span></a></div>
       </div>
       <div class="hero-index"><span>01</span><span class="index-line"></span><span>CENTRAL GQEBERHA · SOUTH AFRICA</span></div>
+    </section>
+
+    <section class="collage-section section-wrap" aria-label="A glimpse inside Laboria">
+      <div class="collage-copy"><div class="section-kicker">A GLIMPSE INSIDE LABORIA</div><h2>Spaces that make<br><em>student life yours.</em></h2><p>Explore the rooms and shared facilities through photographs from the residence.</p></div>
+      <div class="collage-grid">
+        <figure class="collage-card collage-one"><img src="./resources/laboria-gallery-bedroom.jpg" alt="Laboria student bedroom" loading="lazy"><figcaption><span>01</span> STUDENT ROOMS</figcaption></figure>
+        <figure class="collage-card collage-two"><img src="./resources/laboria-residence-walkway.jpg" alt="Laboria residence walkway" loading="lazy"><figcaption><span>02</span> RESIDENCE SPACES</figcaption></figure>
+        <figure class="collage-card collage-three"><img src="./resources/laboria-gallery-kitchen-1.jpg" alt="Laboria shared kitchen" loading="lazy"><figcaption><span>03</span> SHARED KITCHENS</figcaption></figure>
+        <figure class="collage-card collage-four"><img src="./resources/laboria-gallery-bathroom-1.jpg" alt="Laboria bathroom facilities" loading="lazy"><figcaption><span>04</span> BATHROOMS</figcaption></figure>
+      </div>
     </section>
 
     <section class="intro section-wrap" id="about">
