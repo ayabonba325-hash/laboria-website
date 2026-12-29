@@ -12,3 +12,22 @@ window.setTimeout(dismissIntro,2600);
 const revealTargets=document.querySelectorAll('.intro,.living-section .section-heading,.feature,.photo-galleries,.amenities-block,.information,.location-section,.contact-section');
 revealTargets.forEach(el=>el.classList.add('reveal-on-scroll'));
 if('IntersectionObserver' in window){document.body.classList.add('reveal-ready');const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});revealTargets.forEach(el=>revealObserver.observe(el));}
+
+
+// Scroll-triggered four-image convergence: it does not run on page load.
+const collageSection=document.querySelector('.collage-section');
+if(collageSection){
+  if('IntersectionObserver' in window){
+    const collageObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          collageSection.classList.add('is-colliding');
+          collageObserver.unobserve(collageSection);
+        }
+      });
+    },{threshold:.22});
+    collageObserver.observe(collageSection);
+  }else{
+    collageSection.classList.add('is-colliding');
+  }
+}
