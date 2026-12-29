@@ -128,3 +128,90 @@ h1 em,h2 em,.location-copy h2 em{color:#d6b08d}
 @media(prefers-reduced-motion:reduce){
   .collage-card{opacity:1 !important;transform:none !important;transition:none !important}
 }
+
+
+/* FINAL LABORIA VISUAL UPDATE — midnight navy, ivory and champagne gold */
+:root{
+  color:#17243a;
+  background:#F5F1E8;
+  --ink:#17243a;
+  --deep:#101E35;
+  --cream:#F5F1E8;
+  --orange:#C8A96B;
+  --muted:#687386;
+  --line:rgba(16,30,53,.16);
+}
+body{background:var(--cream);color:var(--ink)}
+.concept-ribbon{background:var(--deep);color:var(--cream)}
+.site-header{background:rgba(245,241,232,.97)}
+.main-nav>a:not(.nav-cta){color:#526078}
+.main-nav>a:hover{color:#A8894F}
+.nav-cta,.button-dark{background:var(--deep);color:#fff}
+.nav-cta span,.button-dark span{color:#D9C18E}
+
+/* The video is the only hero visual. No static walkway image or image overlay. */
+.hero{background:var(--deep);color:#fff}
+.hero-image{display:none !important;background:none !important}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.82;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(16,30,53,.94) 0%,rgba(16,30,53,.78) 38%,rgba(16,30,53,.34) 100%),linear-gradient(0deg,rgba(16,30,53,.48),transparent 55%)}
+.hero-content,.hero-index{z-index:2}
+.eyebrow,.hero-index>span:first-child{color:#E2CB98}
+.eyebrow span,.index-line{background:#C8A96B}
+h1 em,h2 em,.location-copy h2 em{color:#E2CB98}
+.button-light{background:var(--cream);color:var(--deep)}
+.button-light span,.text-link span{color:#C8A96B}
+.section-kicker{color:#A8894F}
+.intro h2 em,.section-heading h2 em,.info-grid h2 em,.collage-copy h2 em{color:#A8894F}
+.note{border-left-color:#C8A96B;background:#EEE8DB;color:#687386}
+.note span{color:#A8894F}
+.living-section{background:#EEEAE1}
+.feature-meta,.gallery-hint,.gallery-title-row>span,.amenity-grid span,.info-list article>span{color:#A8894F}
+.gallery-track{scrollbar-color:#C8A96B rgba(16,30,53,.12)}
+.gallery-arrow:hover{background:var(--deep)}
+.info-list b{color:#A8894F}
+.location-section{background:var(--deep)}
+.location-copy .section-kicker{color:#E2CB98}
+.contact-section{background:var(--deep)}
+.contact-orbit{border-color:rgba(200,169,107,.24)}
+.contact-card:hover{border-color:#C8A96B}
+.contact-card span{color:#E2CB98}
+.intro-loader{background:var(--deep)}
+.loader-line:after{background:#C8A96B}
+.intro-loader small{color:rgba(245,241,232,.76)}
+.footer{background:#EEEAE1;color:#58647A}
+.back-top{color:#A8894F}
+.menu-toggle span{background:var(--deep)}
+
+/* Neat, equal 2 × 2 square collage; movement settles into aligned tiles. */
+.collage-grid{
+  width:100%;max-width:640px;height:auto !important;aspect-ratio:1/1;
+  display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  grid-template-rows:repeat(2,minmax(0,1fr)) !important;gap:12px !important;
+  padding:0 !important;transform:none !important;overflow:hidden !important;
+}
+.collage-card{
+  position:relative;width:100%;height:100%;min-width:0;min-height:0;
+  aspect-ratio:1/1;margin:0 !important;border-radius:7px !important;
+  opacity:0;transform:translateY(18px) scale(.97) !important;
+  animation:none !important;transition:opacity .65s ease,transform .75s cubic-bezier(.2,.7,.2,1) !important;
+  box-shadow:0 12px 30px rgba(16,30,53,.12) !important;
+}
+.collage-section.is-colliding .collage-card{opacity:1;transform:translateY(0) scale(1) !important}
+.collage-card img{display:block;width:100%;height:100%;min-height:0;object-fit:cover}
+.collage-card figcaption{background:linear-gradient(transparent,rgba(16,30,53,.78));color:#fff}
+.collage-card figcaption span{color:#E2CB98}
+.collage-one{transition-delay:0s !important}.collage-two{transition-delay:.08s !important}
+.collage-three{transition-delay:.16s !important}.collage-four{transition-delay:.24s !important}
+@media(max-width:760px){
+  .main-nav{background:var(--cream)}
+  .hero-video{opacity:.72}
+  .hero-shade{background:linear-gradient(90deg,rgba(16,30,53,.9),rgba(16,30,53,.48)),linear-gradient(0deg,rgba(16,30,53,.5),transparent)}
+  .collage-section{grid-template-columns:1fr;gap:28px}
+  .collage-grid{width:100%;max-width:none;height:auto !important;aspect-ratio:1/1;gap:8px !important;padding:0 !important;transform:none !important}
+  .collage-card{aspect-ratio:1/1}
+  .collage-card figcaption{padding:10px 9px;font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .collage-card{opacity:1 !important;transform:none !important;transition:none !important}
+  .collage-section.is-colliding .collage-card{transform:none !important}
+}
